@@ -1,0 +1,12 @@
+services:
+  walmart-scraper:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # Optional: your own connection is enough for products, reviews, offers,
+      # sellers and stores. For many search, category, deal and seller-product
+      # pages, which Walmart rate-limits per address, set a datacenter proxy.
+      # - WALMART_PROXY=http://user:pass@host:port
